@@ -1,0 +1,19 @@
+# Geraete-/Transport-spezifische Defaults fuer den ESP32-C6 (NanoC6):
+# Matter ueber Thread statt WiFi.
+#
+# Quelle der drei Kern-Optionen: offizielle esp-matter-Doku
+# (docs.espressif.com/projects/esp-matter -> esp32c6 -> developing, Abschnitt Thread).
+CONFIG_IDF_TARGET="esp32c6"
+
+# ----- Matter over Thread aktivieren, WiFi-Station deaktivieren -----
+CONFIG_OPENTHREAD_ENABLED=y
+CONFIG_ENABLE_WIFI_STATION=n
+CONFIG_USE_MINIMAL_MDNS=n
+
+# OpenThread-Clientdienste, die Matter fuer Service-Discovery ueber Thread braucht
+CONFIG_OPENTHREAD_SRP_CLIENT=y
+CONFIG_OPENTHREAD_DNS_CLIENT=y
+
+# Als End-Device (FTD). Fuer eine batteriebetriebene Sleepy-End-Device-Variante
+# stattdessen MTD/SED-Optionen setzen (siehe SETUP.md, Abschnitt "Stromsparen").
+CONFIG_OPENTHREAD_FTD=y

@@ -1,0 +1,53 @@
+{
+  // Robuste idf.py-basierte Tasks fuer den NanoC6 Matter-over-Thread Switch.
+  // Wichtig: NICHT rohes cmake -B build aufrufen (dann bleibt IDF_TARGET leer und
+  // esp_matter_device.cmake bricht mit "please set esp32 as IDF_TARGET" ab).
+  // Der Build laeuft ausschliesslich ueber idf.py; set-target wird nur beim ersten
+  // Mal (fehlende build/CMakeCache.txt) ausgefuehrt. Login-Shell fish -> bash + export.sh.
+  "version": "2.0.0",
+  "options": {
+    "cwd": "${workspaceFolder}",
+    "shell": {
+      "executable": "bash",
+      "args": ["-c"]
+    }
+  },
+  "tasks": [
+    {
+      "label": "Matter: Build",
+      "detail": "set-target esp32c6 (nur beim 1. Mal) + idf.py build",
+      "type": "shell",
+      "command": ". $HOME/esp/esp-idf/export.sh && . $HOME/esp/esp-matter/export.sh && { [ -f build/CMakeCache.txt ] || idf.py set-target esp32c6; } && idf.py build",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Matter: Set-target esp32c6",
+      "detail": "Erzwingt frisches sdkconfig aus sdkconfig.defaults + .esp32c6 (Thread)",
+      "type": "shell",
+      "command": ". $HOME/esp/esp-idf/export.sh && . $HOME/esp/esp-matter/export.sh && idf.py set-target esp32c6",
+      "problemMatcher": []
+    },
+    {
+      "label": "Matter: Fullclean",
+      "detail": "Loescht build/ (naechster Build fuehrt wieder set-target aus)",
+      "type": "shell",
+      "command": ". $HOME/esp/esp-idf/export.sh && . $HOME/esp/esp-matter/export.sh && idf.py fullclean",
+      "problemMatcher": []
+    },
+    {
+      "label": "Matter: Flash + Monitor",
+      "detail": "Baut (falls noetig), flasht und oeffnet den Serial-Monitor",
+      "type": "shell",
+      "command": ". $HOME/esp/esp-idf/export.sh && . $HOME/esp/esp-matter/export.sh && idf.py -p ${config:idf.port} flash monitor",
+      "problemMatcher": []
+    },
+    {
+      "label": "Matter: Erase-flash (vor 1. Commissioning)",
+      "detail": "Loescht NVS/Matter-Reste, verhindert Pairing-Blockaden",
+      "type": "shell",
+      "command": ". $HOME/esp/esp-idf/export.sh && . $HOME/esp/esp-matter/export.sh && idf.py -p ${config:idf.port} erase-flash",
+      "problemMatcher": []
+    }
+  ]
+}

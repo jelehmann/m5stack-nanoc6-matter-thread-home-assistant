@@ -1,0 +1,12 @@
+# Partition table fuer Matter auf 4 MB Flash (NanoC6 = ESP32-C6FH4).
+# Uebernommen aus esp-matter/examples/light/partitions.csv.
+# Passt zu sdkconfig.defaults: CONFIG_PARTITION_TABLE_OFFSET=0xC000.
+# Name,            Type, SubType,   Offset,    Size,     Flags
+esp_secure_cert,   0x3F, ,          0xd000,    0x2000,
+nvs,               data, nvs,       0x10000,   0xC000,
+nvs_keys,          data, nvs_keys,  ,          0x1000,   encrypted
+otadata,           data, ota,       ,          0x2000,
+phy_init,          data, phy,       ,          0x1000,
+ota_0,             app,  ota_0,     0x20000,   0x1E0000,
+ota_1,             app,  ota_1,     0x200000,  0x1E0000,
+fctry,             data, nvs,       0x3E0000,  0x6000,

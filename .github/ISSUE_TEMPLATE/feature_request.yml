@@ -1,0 +1,37 @@
+name: Feature request
+description: Suggest a new endpoint, entity, or capability.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Note the hardware limits before proposing: **flash (4 MB) is the binding constraint**
+        (~12% free) and **GPIO headroom is nearly exhausted** — see
+        [HARDWARE.md](../blob/main/doc/HARDWARE.md).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What are you trying to achieve? What's missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: The endpoint/entity/behavior you'd like, and how it maps to Matter/HA.
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware impact
+      description: Does it need a free GPIO, more flash, or an extra endpoint (raises MAX_DYNAMIC_ENDPOINT_COUNT)? Any wiring?
+    validations:
+      required: false
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false

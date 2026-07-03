@@ -1,0 +1,17 @@
+# ESP-IDF build artifacts
+build/
+sdkconfig
+managed_components/
+dependencies.lock
+
+# mfg-tool output: contains per-device DAC private keys -> NEVER commit
+out/
+
+# editor / OS
+# .vscode/ holds machine-specific absolute paths (settings.json) -> ignore it,
+# BUT the portable, project-wide build tasks are versioned.
+.vscode/*
+!.vscode/tasks.json
+*.code-workspace
+*.swp
+.DS_Store

@@ -1,0 +1,77 @@
+name: Bug report
+description: Something doesn't work as documented (build, flash, commissioning, an entity).
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please check the docs first —
+        [QUICKSTART](../blob/main/doc/QUICKSTART.md) and
+        [HOME_ASSISTANT](../blob/main/doc/HOME_ASSISTANT.md) cover most known issues
+        (e.g. the temperature sensor showing "unavailable", or `--enable-test-net-dcl`).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the problem, and what you expected instead.
+      placeholder: The RGB light (EP2) stays white when I set a color in Home Assistant...
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Flash the firmware (commit / release)
+        2. Commission into HA
+        3. Set color X on the light entity
+        4. Observe ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which area?
+      options:
+        - Toolchain / build (ESP-IDF, esp-matter)
+        - Flashing / serial
+        - Commissioning / pairing (Matter/Thread)
+        - Attestation / factory credentials (fctry)
+        - An entity behaves wrong (relay, RGB, LED, button, temp)
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: versions-fw
+    attributes:
+      label: Firmware / SDK versions
+      description: Commit or release of this repo, ESP-IDF version, esp-matter commit.
+      placeholder: "repo: 0a40922 · ESP-IDF v5.4.1 · esp-matter main @ <sha>"
+    validations:
+      required: true
+  - type: input
+    id: versions-ha
+    attributes:
+      label: Home Assistant environment (if commissioning/entity related)
+      description: HA Core, Matter Server add-on, Thread Border Router.
+      placeholder: "HA Core 2026.7 · Matter Server 9.0.4 · TBR: Connect ZBT-1"
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Serial / HA logs
+      description: Relevant `idf.py monitor` output and/or Matter Server log lines. Paste as text.
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before submitting
+      options:
+        - label: I read the relevant doc (SETUP / QUICKSTART / HOME_ASSISTANT) and this is not a known/expected limitation.
+          required: true
+        - label: I built with the versions listed in the README's "Verified versions" (or noted my deviation).
+          required: true

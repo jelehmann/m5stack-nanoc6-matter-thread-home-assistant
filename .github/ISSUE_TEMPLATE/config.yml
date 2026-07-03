@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Setup & build questions
+    url: https://github.com/jelehmann/m5stack-nanoc6-matter-thread-home-assistant/blob/main/doc/SETUP.md
+    about: Toolchain install (ESP-IDF + esp-matter) and its pitfalls are documented here.
+  - name: Home Assistant commissioning & troubleshooting
+    url: https://github.com/jelehmann/m5stack-nanoc6-matter-thread-home-assistant/blob/main/doc/HOME_ASSISTANT.md
+    about: Pairing, entity mapping, BLE-vs-Thread, and the known temperature-sensor limitation.
