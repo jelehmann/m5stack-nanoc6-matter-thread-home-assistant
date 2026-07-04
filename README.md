@@ -1,22 +1,17 @@
-# M5Stack NanoC6 — Matter over Thread for Home Assistant
+# M5Stack NanoC6 - ESP32 C6FH4 with Matter over Thread for Home Assistant
 
-### Switch relays (M5Stack 2-RELAY), RGB, LED, button & temperature — no cloud, no hub
+- Two ports, eg. for switching relays (with M5Stack 2-RELAY)
+- RGB LED
+- Staus LED
+- Button
 
-Firmware that turns an **M5Stack NanoC6 (ESP32-C6, 4 MB flash)** into a **Matter-over-Thread**
-device and exposes it in **Home Assistant** as **six entities** from a single Matter node.
+This project turns an ESP32-C6 with 4 MB flash (M5Stack NanoC6) into a **Matter-over-Thread** device and exposes it in **Home Assistant** with entities from a single Matter node.
 
-> **The only open-source firmware that switches real low-voltage loads from Home Assistant over
-> Matter using the [M5Stack 2-RELAY](https://docs.m5stack.com/en/unit/2-Relay) unit on the
-> NanoC6.** No cloud, no vendor hub, no Zigbee bridge — native **Matter over Thread**. Already
-> own an **M5Stack NanoC6 (ESP32-C6)** and want **relays, an RGB light, a button, and a
-> temperature reading in Home Assistant**? Flash this firmware and commission it over Thread.
+Until now the only solution for switching low-voltage loads from Home Assistant over Matter using the [M5Stack 2-RELAY](https://docs.m5stack.com/en/unit/2-Relay) unit on a NanoC6 via native **Matter over Thread**. 
 
-Built with **ESP-IDF + esp-matter** (not PlatformIO/Arduino) and modelled on
-`esp-matter/examples/light`. Verified end-to-end on real hardware and commissioned into Home
-Assistant.
+Built with **ESP-IDF + esp-matter** (not PlatformIO/Arduino) and modelled on `esp-matter/examples/light`. Verified end-to-end on real hardware and commissioned into Home Assistant.
 
-**Keywords:** M5Stack NanoC6 · ESP32-C6 · Matter · Thread · Home Assistant · matter-over-thread ·
-M5Stack 2-RELAY · relay control · WS2812 RGB · smart home · home automation.
+**Keywords:** ESP32-C6 · M5Stack NanoC6 · Matter · Thread · Home Assistant · matter-over-thread · relay control · WS2812 RGB
 
 ---
 
